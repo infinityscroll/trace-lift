@@ -1,0 +1,69 @@
+q=2 s=1 tau=4 Omega=2^6 modulus=67 y=1 F0=1 z=59 w=4
+  prime dimensions C1,C2 = 6,12   E-closed part = 0   idealizers = 1,1   trace duality OK
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,63
+  C2 exhaustive ranks 0,1,2,3 = 1,0,1323,2772
+q=2 s=2 tau=4 Omega=2^12 modulus=4179 y=1971 F0=70 z=70 w=396
+  prime dimensions C1,C2 = 12,24   E-closed part = 6   idealizers = 1,1   trace duality OK   generated algebra = 36
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,4095
+  C2 exhaustive ranks 0,1,2,3 = 1,0,1117935,15659280
+  admissible automorphism pairs = 3   autotopism order = 315
+  parameters = 12   Knuth orbits = 2   orbit-size counts  6x2   Burnside OK
+  direct semilinear normalizer count = 315   multiplication-field model OK
+q=2 s=3 tau=4 Omega=2^6 modulus=67 y=2 F0=59 z=59 w=2
+  prime dimensions C1,C2 = 18,36   E-closed part = 12   idealizers = 1,1   trace duality OK   generated algebra = 54
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,262143
+  C2 sample ranks 0,1,2,3 = 0,0,501,32267
+  admissible automorphism pairs = 1   autotopism order = 1323
+  parameters = 120   Knuth orbits = 12   orbit-size counts  6x8  18x4   Burnside OK
+  direct semilinear normalizer count = 1323   diagonal model OK
+q=2 s=6 tau=16 Omega=2^12 modulus=4179 y=2 F0=70 z=70 w=396
+  prime dimensions C1,C2 = 36,72   E-closed part = 30   idealizers = 1,1   trace duality OK   generated algebra = 108
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,5,32763
+  admissible automorphism pairs = 1   autotopism order = 85995
+  parameters = 4020   Knuth orbits = 374   orbit-size counts  6x226  18x148   Burnside OK
+q=3 s=1 tau=81 Omega=3^6 modulus=734 y=1 F0=2 z=233 w=27
+  prime dimensions C1,C2 = 6,12   E-closed part = 0   idealizers = 1,1   trace duality OK
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,728
+  C2 exhaustive ranks 0,1,2,3 = 1,0,66248,465192
+q=3 s=2 tau=81 Omega=3^12 modulus=531656 y=66602 F0=472242 z=472242 w=116552
+  prime dimensions C1,C2 = 12,24   E-closed part = 6   idealizers = 1,1   trace duality OK   generated algebra = 36
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,531440
+  C2 sample ranks 0,1,2,3 = 0,0,375,32393
+  admissible automorphism pairs = 3   autotopism order = 6240
+  parameters = 72   Knuth orbits = 5   orbit-size counts  8x1  16x4   Burnside OK
+  direct semilinear normalizer count = 6240   multiplication-field model OK
+q=3 s=3 tau=9 Omega=3^6 modulus=734 y=3 F0=130 z=233 w=9
+  prime dimensions C1,C2 = 18,36   E-closed part = 12   idealizers = 1,1   trace duality OK   generated algebra = 54
+  C1 exhaustive ranks 0,1,2,3 = 1,0,0,387420488
+  C2 sample ranks 0,1,2,3 = 0,0,38,32730
+  admissible automorphism pairs = 1   autotopism order = 132496
+  parameters = 3360   Knuth orbits = 90   orbit-size counts  16x30  48x60   Burnside OK
+  direct semilinear normalizer count = 132496   diagonal model OK
+q=4 s=3 tau=256 Omega=2^12 modulus=4179 y=2 F0=1971 z=1971 w=8
+  prime dimensions C1,C2 = 36,72   E-closed part = 24   idealizers = 2,2   trace duality OK   generated algebra = 108
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,5,32763
+  admissible automorphism pairs = 1   autotopism order = 3353805
+  parameters = 70720   Knuth orbits = 460   orbit-size counts  20x2  60x98  180x360   Burnside OK
+q=5 s=3 tau=25 Omega=5^6 modulus=15632 y=5 F0=14408 z=10063 w=5
+  prime dimensions C1,C2 = 18,36   E-closed part = 12   idealizers = 1,1   trace duality OK   generated algebra = 54
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,3,32765
+  admissible automorphism pairs = 1   autotopism order = 40684896
+q=7 s=3 tau=2401 Omega=7^6 modulus=117808 y=7 F0=91666 z=71617 w=16807
+  prime dimensions C1,C2 = 18,36   E-closed part = 12   idealizers = 1,1   trace duality OK   generated algebra = 54
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,0,32768
+  admissible automorphism pairs = 1   autotopism order = 1730131488
+q=8 s=3 tau=64 Omega=2^18 modulus=262183 y=2 F0=13894 z=95781 w=32
+  prime dimensions C1,C2 = 54,108   E-closed part = 36   idealizers = 3,3   trace duality OK   generated algebra = 162
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,0,32768
+  admissible automorphism pairs = 1   autotopism order = 7635439161
+q=9 s=3 tau=6561 Omega=3^12 modulus=531656 y=3 F0=133174 z=214262 w=243
+  prime dimensions C1,C2 = 36,72   E-closed part = 24   idealizers = 2,2   trace duality OK   generated algebra = 108
+  C1 sample ranks 0,1,2,3 = 0,0,0,32768
+  C2 sample ranks 0,1,2,3 = 0,0,1,32767
+  admissible automorphism pairs = 1   autotopism order = 28242847360
+All finite checks passed.

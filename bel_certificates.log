@@ -1,0 +1,31 @@
+q=2 s=2 tau=q^2 modulus=4179 trials=3 prime_rank=12 split=[[1, 2], [1, 2]] total=6
+q=2 s=2 tau=q^4 modulus=4179 trials=1 prime_rank=12 split=[[1, 2], [1, 2]] total=6
+q=2 s=3 tau=q^2 modulus=262183 trials=2 prime_rank=18 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=2 s=3 tau=q^4 modulus=262183 trials=2 prime_rank=18 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=2 s=4 tau=q^2 modulus=16777243 trials=9 prime_rank=24 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=2 s=4 tau=q^4 modulus=16777243 trials=4 prime_rank=24 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=2 s=5 tau=q^2 modulus=1073741907 trials=4 prime_rank=30 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+q=2 s=5 tau=q^4 modulus=1073741907 trials=9 prime_rank=30 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+q=2 s=6 tau=q^2 modulus=68719476855 trials=4 prime_rank=36 split=[[0, 1, 1, 0, 1, 1], [2, 2, 2, 2, 2, 3]] total=17
+q=2 s=6 tau=q^4 modulus=68719476855 trials=4 prime_rank=36 split=[[0, 1, 1, 0, 1, 1], [2, 2, 2, 2, 2, 3]] total=17
+q=2 s=7 tau=q^2 modulus=4398046511167 trials=7 prime_rank=42 split=[[0, 0, 1, 1, 1, 1, 1], [2, 2, 2, 2, 2, 2, 3]] total=20
+q=2 s=7 tau=q^4 modulus=4398046511167 trials=10 prime_rank=42 split=[[0, 0, 1, 1, 1, 1, 1], [2, 2, 2, 2, 2, 2, 3]] total=20
+q=2 s=8 tau=q^2 modulus=281474976710839 trials=10 prime_rank=48 split=[[1, 1, 1, 1, 1, 2, 2, 2], [1, 1, 1, 1, 1, 2, 2, 2]] total=22
+q=2 s=8 tau=q^4 modulus=281474976710839 trials=3 prime_rank=48 split=[[1, 1, 1, 1, 1, 2, 2, 2], [1, 1, 1, 1, 1, 2, 2, 2]] total=22
+q=3 s=2 tau=q^2 modulus=531656 trials=1 prime_rank=12 split=[[1, 2], [1, 2]] total=6
+q=3 s=2 tau=q^4 modulus=531656 trials=1 prime_rank=12 split=[[1, 2], [1, 2]] total=6
+q=3 s=3 tau=q^2 modulus=387420758 trials=2 prime_rank=18 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=3 s=3 tau=q^4 modulus=387420758 trials=2 prime_rank=18 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=3 s=4 tau=q^2 modulus=282429536678 trials=4 prime_rank=24 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=3 s=4 tau=q^4 modulus=282429536678 trials=4 prime_rank=24 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=3 s=5 tau=q^2 modulus=205891132094654 trials=3 prime_rank=30 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+q=3 s=5 tau=q^4 modulus=205891132094654 trials=3 prime_rank=30 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+q=4 s=2 tau=q^2 modulus=16777243 trials=1 prime_rank=24 split=[[1, 2], [1, 2]] total=6
+q=4 s=2 tau=q^4 modulus=16777243 trials=1 prime_rank=24 split=[[1, 2], [1, 2]] total=6
+q=4 s=3 tau=q^2 modulus=68719476855 trials=2 prime_rank=36 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=4 s=3 tau=q^4 modulus=68719476855 trials=2 prime_rank=36 split=[[0, 1, 1], [2, 2, 3]] total=9
+q=4 s=4 tau=q^2 modulus=281474976710839 trials=5 prime_rank=48 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=4 s=4 tau=q^4 modulus=281474976710839 trials=4 prime_rank=48 split=[[0, 1, 1, 1], [2, 2, 2, 3]] total=12
+q=4 s=5 tau=q^2 modulus=1152921504606846979 trials=2 prime_rank=60 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+q=4 s=5 tau=q^4 modulus=1152921504606846979 trials=3 prime_rank=60 split=[[1, 1, 1, 2, 2], [1, 1, 1, 2, 2]] total=14
+All split contractions and basis checks passed.

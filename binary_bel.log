@@ -1,0 +1,4 @@
+example 1, A=1, B=gamma^4, basis=[17, 608, 3243, 2447, 3475, 3183, 3301, 3307, 108, 1, 1740, 678]
+  direct tensor ranks 3, 3, 6
+example 2, A=1, B=gamma^8, basis=[257, 3946, 4010, 839, 2373, 2139, 2647, 3437, 2517, 1, 1740, 678]
+  direct tensor ranks 3, 3, 6

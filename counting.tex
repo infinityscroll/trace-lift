@@ -1,0 +1,59 @@
+\section{An exact orbit count}\label{sec:count}
+The classification yields an integer formula even for parameters too large for enumeration. We only count $\C_1$ here and use $a$ locally for an integer exponent. Set
+\[
+ Q=q^2,\quad D=q+1,\quad g=q^2-q+1,\qquad
+ A_d=\frac{Q^d-1}{Q-1},\qquad
+ n=\begin{cases}2e,&3\nmid s,\\6e,&3\mid s.\end{cases}
+\]
+Use $\epsilon$ as in Theorem~\ref{th:main} and let $\mu$ be the Möbius function. For $0\le i<n$, $0\le h<s$, $d\mid s$, put
+\[
+ x=p^i-1,\qquad a=p^i Q^h-1,\qquad
+ V=\gcd(D,x),\qquad R=\gcd(A_d,a).
+\]
+When $3\mid s$ also put
+\[
+ J=\gcd(x,g),\qquad C=\frac{s}{3}g,\qquad
+ \beta=\frac{Ca-A_s x}{R D}.
+\]
+The last quantity is integral. Indeed $Ca-A_s x=(C-A_s)a+A_s(a-x)$, where $D$ divides $C-A_s$ and $a-x$, while $R$ divides $a$ and $A_s$.
+
+\begin{prop}\label{pr:exact}
+The number of Knuth orbits of $\C_1$ for fixed $q,s$ is
+\[
+ \frac{1}{ns}\sum_{i=0}^{n-1}\sum_{h=0}^{s-1}
+                 \sum_{d\mid s}\mu(s/d)\, B(i,h,d),
+\]
+where, using the local variables above,
+\[
+ B(i,h,d)=
+ \begin{cases}
+ R(V-1-\epsilon),&3\nmid s,\\
+ R\bigl(V\gcd(\beta,J,x/V)-(1+\epsilon)\gcd(\beta,J)\bigr),&3\mid s .
+ \end{cases}
+\]
+\end{prop}
+\begin{proof}
+Use a root $y\in H^\times$ of degree $s$ in place of $F$. By Theorem~\ref{th:iso} and Corollary~\ref{co:knuth}, count orbits under the following $ns(Q-1)$ group elements, allowing a nonfaithful action. For $c\in E^\times$, send
+\[
+       (y,z)\longmapsto(y^{p^i Q^h}/c,z^{p^i}).
+\]
+If $3\mid s$ also send $wK^\times$ to $w^{p^i}c^{s/3}K^\times$. Root conjugation by $Q^h$ accounts for the different roots of one polynomial. The two powers commute and conjugate the scaling group into itself. For $3\nmid s$, taking $i$ modulo $2e$ can change the chosen lift of a Frobenius on $E$ by a root conjugation. Equivalently use all $2es$ prime Frobenius powers on $H$ written as $i+2eh$. For $3\mid s$, $6e$ divides $2es$ and the indicated transformations also form a group with the given multiplicities.
+
+Use Möbius inversion to require full degree. For the term indexed by $d$, permit $y\in\F_{Q^d}^\times$ and retain the value $(-1)^s\Nm_{H/E}(y)$ for the constant coefficient. Fix a generator $u$ of $H^\times$. A fixed $y$ forces $c=y^a\in E^\times$, so the possibilities are exactly
+\[
+               y=u^{A_s t/R},\qquad t\bmod (Q-1)R.
+\]
+Indeed the subgroup has order $\gcd(Q^d-1,(Q-1)a)=(Q-1)R$. Represent $z$ by its class in $E^\times/k^\times$ with generator given by $u^{A_s}$. A class other than $k$ or the trace-zero line has a unique representative of trace one. These excluded classes coincide in even characteristic. The fixed classes have exponents $D\ell/V$ modulo $D$, where $\ell$ runs modulo $V$ excluding zero and, for odd $q$, $V/2$. This proves the first case after dividing out the factor $Q-1$ in Burnside's lemma.
+
+For $3\mid s$, we have $L\subseteq H$. In $L^\times/K^\times$ use generator $u^{(Q^s-1)/(q^6-1)}$ and exponents $j$ modulo $Dg=q^3+1$. Its norm maps to the chosen generator in $E^\times/k^\times$. Formula \eqref{eq:norm} becomes
+\[
+       j=-A_s t/R-D\ell/V+D b\pmod{Dg},\qquad b\bmod g.
+\]
+As $q^4+q^2+1\equiv g\pmod{Dg}$, the fixed class condition becomes
+\[
+       xj+C a t/R\equiv0\pmod{Dg},
+       \qquad\text{equivalently}\qquad
+       \beta t-(x/V)\ell+xb\equiv0\pmod g .
+\]
+There are $J$ choices of $b$ precisely when $\beta t-(x/V)\ell$ vanishes modulo $J$, and none otherwise. This is a homomorphism on the two cyclic groups of orders $(Q-1)R$ and $V$ because $J\mid C,x$. Its image has order $J/\gcd(\beta,J,x/V)$. For each excluded $\ell$ the second term vanishes modulo $J$, since $J$ is odd, leaving $(Q-1)R\gcd(\beta,J)/J$ choices of $t$. Multiplying the resulting count by $J$ gives $(Q-1)B(i,h,d)$. Summation with the Möbius weights and division by the group order finish the proof.
+\end{proof}

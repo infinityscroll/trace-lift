@@ -1,0 +1,6 @@
+gamma = 2, y = 1971, z = 70, w_1 = 396, w_2 = 1
+example 1: ranks [(0, 1), (12, 4095)], slot dimensions [1, 4, 1], center dimension 1, symmetry dimensions [0, 0, 0]
+example 2: ranks [(0, 1), (12, 4095)], slot dimensions [1, 4, 1], center dimension 1, symmetry dimensions [0, 0, 0]
+transport counts with target transpose=False: [[315, 0], [0, 315]]
+transport counts with target transpose=True: [[0, 0], [0, 0]]
+All order-4096 checks passed.

@@ -1,0 +1,33 @@
+Here is a concrete pair at order $4096$. Let $\gamma$ be the class of $T$ modulo $T^{12}+T^6+T^4+T+1$ over $\F_2$. It has order $4095$, as can be checked using the prime divisors $3,5,7,13$. In this field put
+\[
+ z=\gamma^{1365},\quad y=\gamma^{273},\quad
+ K=\F_8,\quad L=\F_{64},\quad w_1=\gamma^{65},\quad w_2=1 .
+\]
+For $j=1,2$ take the $4096$ maps
+\[
+     x\longmapsto a x+b\gamma^j x^{256}
+          + w_j\big(c-z\Tr_{K/\F_2}(c)\big)\gamma^{257j}x^{16},
+            \qquad a,c\in K,\quad b\in L.
+\]
+The shift $x\mapsto\gamma^j x^{256}$ has cube $y^j I$. The polynomial of $y^j$ over $\F_4$ is $Y^2+Y+z^j$, and the companion on $L$ is $x\mapsto x^4$. The two parameter sets cannot satisfy \eqref{eq:iso}. Fixing $z$ fixes $\F_4$ and the linear coefficient forces the scale to be one. These examples represent the two Knuth orbits at $q=s=2$ in this construction.
+
+The following counts are for the trace family only. The rightmost column gives the autotopism order of the particular representative selected in the verification log.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $s$ & Knuth orbits & Isotopy classes & Example group order\\
+\midrule
+2&2&2&12&315\\
+2&3&12&72&1,323\\
+2&6&374&2,244&85,995\\
+3&2&5&30&6,240\\
+3&3&90&540&132,496\\
+4&3&460&2,760&3,353,805\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \texttt{count\_orbits.py} evaluates Proposition~\ref{pr:exact} by integer arithmetic. The separate \texttt{verify.cpp} enumerates the parameter action for the six rows and checks duality on bases. It exhausts all codewords of the chosen $\C_1$ for $(q,s)=(2,1),(2,2),(2,3),(3,1),(3,2),(3,3)$ and of the corresponding $\C_2$ for $(2,1),(2,2),(3,1)$. At $(2,2)$ the latter has $1{,}117{,}935$ words of rank two and $15{,}659{,}280$ of rank three, besides zero. The larger tests labeled as samples use $32{,}768$ words each.
+
+The standalone \texttt{example4096.py} tests the two displayed products directly over $\F_2$. It computes all ranks and the three slot dimensions from the tensors, and checks the possible semilinear equivalences after recovering the two multiplication fields. The file \texttt{binary\_bel.py} checks the two displayed certificates in Section~\ref{sec:coordinates} and computes the ranks by direct contraction of the binary tensors. These two finite certificates are the only specific numerical examples used in the general proof.
+
+The additional \texttt{bel\_certificates.py} constructs parameter-slot contractions in thirty examples, using both generators of $\Gal(L/E)$ for $q=2$ and $2\le s\le8$, and for $q=3,4$ and $2\le s\le5$. It checks the basis condition over the prime field and computes the rank at each root for both signs. All these tests are supplementary.

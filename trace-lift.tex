@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,enumitem,microtype,fancyhdr}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm,headheight=22pt]{geometry}
+\usepackage{xcolor}
+\definecolor{pine}{HTML}{08655F}
+\definecolor{navy}{HTML}{142F41}
+\definecolor{body}{HTML}{14232D}
+\definecolor{subtle}{HTML}{465663}
+\definecolor{wash}{HTML}{EDF6F4}
+\usepackage[colorlinks=true,linkcolor=pine,urlcolor=pine,citecolor=pine,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Semifields from a trace restriction on skew polynomials},
+pdfauthor={OpenAI Codex, research draft for Jitendra Prajapati}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.5ex minus -.2ex}{1.0ex plus .2ex}{\normalfont\Large\sffamily\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{.75ex plus .2ex}{\normalfont\large\sffamily\bfseries\color{pine}}}
+\makeatother
+\newtheoremstyle{main}{7pt}{7pt}{\itshape}{}{\color{pine}\bfseries}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\fp}{\mathbb F_p}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\il}{\mathcal I_\ell}
+\newcommand{\ir}{\mathcal I_r}
+\newcommand{\Core}[2]{#1[#2]}
+\newcommand{\arith}[1]{\langle #1\rangle}
+\newcommand{\hf}{\mathcal H}
+\newcommand{\titleline}[1]{\noindent{\sffamily\bfseries\color{navy}\fontsize{23}{27}\selectfont #1\par}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{pine}#1}\enspace}
+\newcommand{\boxnote}[1]{\par\medskip\noindent{\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\endgroup}\par}
+\setlist{leftmargin=1.65em,topsep=4pt,parsep=0pt,itemsep=3pt}
+\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{3pt}\linespread{1.085}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{pine}FINITE SEMIFIELDS}
+\fancyhead[R]{\sffamily\footnotesize\color{subtle}SKEW POLYNOMIALS AND RANK DISTANCE}
+\fancyfoot[L]{\sffamily\footnotesize\color{subtle}Research draft\quad / \quad 15 December 2026 UTC}
+\fancyfoot[R]{\sffamily\footnotesize\bfseries\color{pine}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pine}\leaders\hrule height .65pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{pine}\leaders\hrule height .3pt\hfill}\vspace{4pt}}
+\begin{document}\color{body}
+\setlength{\abovedisplayskip}{7.5pt}\setlength{\belowdisplayskip}{7.5pt}
+\phantomsection\pdfbookmark[1]{Overview}{intro}
+\titleline{Semifields from a trace restriction\\on skew polynomials}
+\vspace{5pt}
+\noindent{\sffamily\large\color{pine}Three dimensions over a nucleus in every characteristic}\par
+\vspace{5pt}
+\noindent{\small\sffamily\bfseries Jitendra Prajapati}\quad{\small Project direction and research context}\\
+{\small\sffamily\bfseries OpenAI Codex}\quad{\small AI-generated mathematics, manuscript and verification code}
+\boxnote{For every prime power $q$ and every $s\ge2$ we construct semifields of order $q^{6s}$ with center of order $q$ and nuclei of orders $q,q,q^{2s}$. We classify the parameters up to isotopy and tensor permutation. Each Knuth orbit has six distinct isotopy classes. We compute all six BEL-ranks. The ratio of largest to smallest is unbounded for fixed $q$.}
+
+\section{The construction in outline}
+Work in a skew polynomial ring with coefficient field $L=\F_{q^6}$ and an automorphism of order three. Reduce modulo $F(X^3)$, where $F$ is irreducible of degree $s$ over $\F_{q^2}$. In the resulting matrix ring use all polynomials of degree at most $s$ subject to restrictions on their two extreme coefficients. The constant term belongs to $\F_{q^3}$. At the other end use a three-dimensional space over $\F_q$ obtained by subtracting a multiple of the trace.
+
+The construction uses the skew polynomial framework of Sheekey~\cite{Sheekey} and the odd matrix size construction of Longobardi, Marino, Santonastaso and Vinçotte~\cite{LMSV}. In the latter construction each extreme coefficient ranges over a scalar multiple of the same subfield. Here the two coefficient spaces have different scalar stabilizers. This change reduces two nuclei and gives a way to recognize the coefficients under arbitrary isotopy.
+
+\begin{theorem}\label{th:main}
+For every $q=p^e$ and $s\ge2$, the construction gives at least
+\[
+       \frac{(q-\epsilon) I_s(q^2)}{2e(q^2-1)}
+\]
+distinct Knuth orbits, where $\epsilon=1$ for odd $q$ and $0$ for even $q$, and $I_s(q^2)$ counts monic irreducibles of degree $s$ over $\F_{q^2}$. For $3\mid s$ this bound can be multiplied by $(q^2-q+1)/3$.
+\end{theorem}
+
+\noindent Proposition~\ref{pr:exact} gives an exact formula. The proof also gives nested rank-metric codes of distances two and three in $\Mat_3(\F_{q^{2s}})$ and determines their trace duality. We separate these codes from the families in Table~1 of~\cite{LMSV}. We separate the semifields from the families in Table~2 of~\cite{LMSV}, from biprojective semifields, from both constructions of Kölsch~\cite{Koelsch} with arbitrary admissible families, and from cyclic twists allowing arbitrary dependence on every coefficient. These are comparisons with specified classes. We make no assertion of priority over every known construction.
+
+\section{The trace restriction}\label{sec:trace}
+Put
+\[
+ k=\F_q,\qquad K=\F_{q^3},\qquad E=\F_{q^2},\qquad L=\F_{q^6}.
+\]
+Let $N=\Nm_{L/E}$ and $t=\Tr_{K/k}$. Choose $z\in E\setminus k$ with $z+z^q=1$. There are $q-\epsilon$ choices. Use the $k$-space
+\[
+                U_z=\{b-zt(b):b\in K\}.
+\]
+The map from $K$ is injective since $K\cap E=k$. The case of degree one in the construction below uses the trace identity from the companion draft~\cite{companion}. We include the argument here.
+
+\begin{lemma}\label{le:trace}
+For $0\ne u\in U_z$ one has $N(u)/z\notin k$. Both $K$ and $U_z$ span $L$ over $E$ and neither contains a nonzero $E$-line. The space $U_z$ contains no $K$-line. For allowed $z,z'$ and $\lambda\ne0$,
+\[
+      \lambda U_z=U_{z'}\quad\Longleftrightarrow\quad
+                     z=z'\ \text{ and }\ \lambda\in k^\times .
+\]
+\end{lemma}
+\begin{proof}
+For $u=b-zt(b)$ write $d=zz^q$ and $v=b b^q+b^q b^{q^2}+b^{q^2}b$. As $z^2=z-d$, multiplication of the three conjugates over $E$ gives
+\[
+         N(u)=\Nm_{K/k}(b)+z\bigl(d\,t(b)^3-t(b)v\bigr).
+\]
+The constant term is nonzero for $u\ne0$. This proves the norm claim.
+
+The $E$-span of $K$ is $L$ because the degrees over $k$ are coprime. The $E$-linear map $x\mapsto x-z\Tr_{L/E}(x)$ restricts on $K$ to $b\mapsto b-zt(b)$ and is invertible since $1-3z\ne0$. Thus $U_z$ also spans $L$ over $E$. A three-space over $k$ containing an $E$-line would span at most two dimensions over $E$.
+
+The intersection $K\cap U_z$ is the two-dimensional kernel of $t$, and $U_z$ contains elements outside $K$. Hence $U_z$ spans $L$ over $K$. Also, $K$ is the unique $K$-line meeting $U_z$ in $k$-dimension at least two, by dimensions inside $U_z$. Thus any $\lambda$ in the displayed equality belongs to $K^\times$ and preserves $\ker t$. Nondegeneracy of the trace pairing yields $\lambda\in k^\times$.
+
+Now $U_z=U_{z'}$. Write $z'=az+b$ with $a,b\in k$, so $a+2b=1$. For $c\in K$ of trace one, write $c-z'=x-zt(x)$. Then $x=c-b$ and $a=t(x)=1-3b$. Thus $b=0$ and $z'=z$. The reverse implication is immediate.
+\end{proof}
+
+\section{A matrix model for the quotient}\label{sec:model}
+We record the standard finite-field model, including the case in which the two extension degrees have a common divisor. Compare \cite[Sections 2--3]{Sheekey} and \cite[Section 3]{SZ}.
+
+\begin{lemma}\label{le:model}
+Let $J/J_0$ be a finite field extension of degree $r$ with Galois group generated by $\alpha$. Let $G$ be monic irreducible of degree $d$ over $J_0$, with $G(0)\ne0$, and $H=J_0[y]$ for a root $y$ of $G$. Use $Xa=a^\alpha X$ in $J[X;\alpha]$. Then
+\[
+       J[X;\alpha]/(G(X^r))\simeq \Mat_r(H).
+\]
+Over the compositum of $J,H$, send $a$ to $D(a)=\operatorname{diag}(a,a^\alpha,\ldots,a^{\alpha^{r-1}})$ and $X$ to the shift $R(y)$ with entries $1$ on the superdiagonal and $y$ in the lower left corner. This representation computes the matrix rank over $H$.
+\end{lemma}
+\begin{proof}
+The shift satisfies $R D(a)=D(a^\alpha)R$ and $R^r=yI$. The quotient has dimension $r^2$ over its central copy of $H$, by the unique representatives of degree below $rd$. In $\Omega=JH$ the diagonal matrices $D(a)$ span all diagonals by independence of field automorphisms. Their products with $R^i$ for $0\le i<r$ therefore span all matrices over $\Omega$.
+
+To obtain a basis over $H$, let $\gamma$ generate $\Gal(\Omega/H)$, of order $m$, and write $\gamma|_J=\alpha^a$ where $0\le a<r$. Then $r\mid am$. All represented matrices commute with the semilinear transformation
+\[
+        B(v)=bR^{-a}v^\gamma,\qquad \Nm_{\Omega/H}(b)=y^{am/r}.
+\]
+The norm choice is possible and gives $B^m=1$. The fixed vectors span $\Omega^r$ over $\Omega$. Indeed, a linear functional killing the fixed vectors kills every $\sum_{i=0}^{m-1} B^i(cv)$, for $c\in\Omega$. Independence of the automorphisms on $c$ then gives that the functional kills $v$. In a basis of fixed vectors every represented matrix is over $H$. Since the matrices span all matrices after scalar extension, dimension gives the isomorphism.
+\end{proof}
+
+We now specialize to $J=L$, $J_0=E$ and either generator $\tau$ of $\Gal(L/E)$. Let $F\in E[Y]$ be monic irreducible of degree $s\ge1$, with $F(0)\ne0$. Write
+\[
+  \A=\A_{\tau,F}=L[X;\tau]/(F(X^3)),\qquad
+  Y=X^3,\qquad H=E[Y]\cong\F_{q^{2s}}.
+\]
+We identify $\A$ with $\Mat_3(H)$ and use the same letters for elements of the skew ring and their images. For another choice of parameters the corresponding letters carry primes.
+
+\section{Two rank distances}\label{sec:mrd}
+For $a\in\{1,2\}$ choose $w\in L^\times$ such that
+\begin{equation}\label{eq:norm}
+                F(0)^a z N(w)\in k^\times.
+\end{equation}
+This is possible by norm surjectivity. With $W=wU_z$, take the following $k$-linear code.
+\begin{equation}\label{eq:construction}
+     \C_a(\tau,F,z,w)= K\ \oplus\
+                  \bigoplus_{j=1}^{as-1} LX^j\ \oplus\ W X^{as}.
+\end{equation}
+This is the extreme coefficient construction of~\cite[Theorem 3.1]{LMSV} with the last subfield space replaced by $W$. For $s=a=1$ and $F(Y)=Y-1$, the action on $L$ sends $X$ to $\tau$ and gives the maps $x\mapsto b x+c x^\tau$, $b\in K$, $c\in W$. A sign in \eqref{eq:norm} is immaterial.
+
+\begin{theorem}\label{th:mrd}
+The code $\C_a$ has size $q^{6as}=|H|^{3a}$ and minimum rank distance $4-a$ over $H$. It attains the rank-metric Singleton bound. Thus $\C_1$ is a semifield spread set.
+\end{theorem}
+\begin{proof}
+The size follows from the distinct powers in \eqref{eq:construction}. We give a determinant proof of the extreme coefficient obstruction in this case, in the spirit of \cite[Theorem 5]{Sheekey} and \cite[Theorem 2.2]{LMSV}.
+
+For a nonzero representative $f=\sum_{j=0}^\ell f_j X^j$ of degree $\ell\le as$, replace the root in Lemma~\ref{le:model} by the indeterminate $T$. Set
+\[
+    M_f(T)=\sum_{j=0}^{\ell} D(f_j)R(T)^j,\qquad
+    P_f(T)=\det M_f(T).
+\]
+Applying $\tau$ to the coefficients of $M_f$ amounts to conjugation by $R(T)$ over $L(T)$. Hence $P_f\in E[T]$. Its constant coefficient is $N(f_0)$ by triangularity. Its degree is $\ell$ and its leading coefficient is $N(f_\ell)$. Indeed, the entry of $R(T)^j$ in row $u$ and column $v$, when nonzero, is $T^{(j+u-v)/3}$. A determinant product choosing indices $j_1,j_2,j_3$ has degree $(j_1+j_2+j_3)/3$. Only the three top indices contribute to degree $\ell$, and $\det R(T)=T$.
+
+Suppose that the rank at a root $y$ of $F$ is at most $3-a$. Constant row operations make at least $a$ rows vanish at $y$, so $(T-y)^a$ divides $P_f$. As $F$ is separable, $F^a$ divides $P_f$ over $E$. This forces $\ell=as$ and
+\[
+                   N(f_0)=F(0)^a N(f_{as}).
+\]
+The left side belongs to $k$. The right side is outside $k$ by \eqref{eq:norm} and Lemma~\ref{le:trace}. This proves the rank bound. A code of minimum distance $d$ in $\Mat_3(H)$ projects injectively onto any $4-d$ rows, so the cardinality forces equality.
+\end{proof}
+
+\lead{Nesting.} For the same $\tau,F$ every $\C_1$ is a subcode of every $\C_2$, since degree $s$ becomes an interior power. At $s=1$ the trace spread from Construction~3.2 of~\cite{Koelsch} thus extends to a code of distance two in $\Mat_3(\F_{q^2})$. This addresses a subfamily of \cite[Open Problem 7.3]{Koelsch}. The ambient field matters. Restricting scalars to $k$ multiplies all ranks by two and does not give an MRD code of distance five in $\Mat_6(k)$.
+
+\section{Transpose and duality}\label{sec:dual}
+Here transpose means ordinary matrix transpose over $H$. Write $D^t$ for this transpose. The assignment fixing $L$ and sending $X$ to $X'$ is an $H$-linear anti-isomorphism
+\[
+       \A_{\tau,F}\longrightarrow\A_{\tau^{-1},F},
+       \qquad \sum b_i X^i\longmapsto\sum b_i^{\tau^{-i}} (X')^i.
+\]
+It agrees with transpose up to a change of matrix basis. Indeed any isomorphism between two full matrix algebras of the same size is realized by an additive change of coordinates. If $\Phi$ is the isomorphism, choose a nonzero vector $v$ in the image of $\Phi(e_{11})$ for the standard matrix units $e_{ij}$. The map
+\[
+             (a_1,\ldots,a_n)^t\longmapsto\sum_i\Phi(a_i e_{i1})v
+\]
+intertwines the actions, has zero kernel by simplicity, and is linear when $\Phi$ fixes the base field. Consequently, since $U_z$ is $\tau$-stable,
+\begin{equation}\label{eq:transpose}
+          \C_a(\tau,F,z,w)^t\ \sim\
+          \C_a(\tau^{-1},F,z,w^{\tau^{-as}}).
+\end{equation}
+The symbol $\sim$ here permits invertible changes of the input and output coordinates.
+
+\begin{prop}\label{pr:dual}
+Take the trace dual for $(A,B)\mapsto\Tr_{H/k}\tr(AB^t)$. Up to an output scalar and transposition, the dual of $\C_1(\tau,F,z,w)$ is
+\[
+           \C_2(\tau,F,z^q,w'),\qquad w'=F(0)^{-1}(w^{-1})^{\tau^{-s}} .
+\]
+Conversely every $\C_2$ arises this way.
+\end{prop}
+\begin{proof}
+Use orthogonality in $L$ for $\Tr_{L/k}(uv)$. Fix $h\in E^\times$ with $h+h^q=0$. Then
+\[
+                K^\perp=hK,\qquad U_z^\perp=h U_{z^q}.
+\]
+For the latter assertion expand $h(b-zt(b))(c-z^q t(c))$ for $b,c\in K$. The terms with coefficients $h$ and $hzz^q$ have zero trace over $K$. In the other two terms the coefficients have opposite traces from $E$ to $k$, and both multiply $t(b)t(c)$ after tracing. Dimensions give equality.
+
+Choose $\xi\in H^\times$ so that $\Tr_{H/E}(\xi\,\cdot)$ extracts the constant coefficient in the basis $1,Y,\ldots,Y^{s-1}$. The trace of a matrix in Lemma~\ref{le:model} is $\sum_i\Tr_{L/E}(b_{3i})Y^i$. For elements $A,B$ of degrees at most $s,2s$ with coefficients $a_i,b_j$, respectively, we obtain
+\[
+       \Tr_{H/k}\!\big(\xi\tr(AB)\big)
+          =\Tr_{L/k}\!\left(a_0 b_0-F(0)a_s b_{2s}^{\tau^s}\right).
+\]
+Here only degree $3s$ can reduce to contribute a new constant. If $A\in\C_1$ and $B\in h\C_2(\tau,F,z^q,w')$, both extreme products are orthogonal by the two identities above. Also
+\[
+       F(0)^2 z^q N(w')=\frac{zz^q}{F(0)zN(w)}\in k^\times.
+\]
+Thus $(\xi h\C_2)^t$ is in the dual. Dimensions over $k$ are $12s$ on both sides, so equality holds. The parameter assignment is invertible. Using absolute trace instead gives the same dual since the codes are $k$-linear.
+\end{proof}
+
+\section{The three nuclei and a distinguished subspace}\label{sec:nuc}
+Assume $s\ge2$ for the rest of the paper and abbreviate $\C=\C_1$. Any additive labeling $u\mapsto D_u$ of $\C$ by $V=H^3$ gives a multiplication $x\circ u=D_u x$ with both distributive laws and no zero divisors. A unital isotope is obtained by choosing $v\ne0$ and declaring $(x\circ v)*(v\circ u)=x\circ u$. Isotopy means three invertible additive changes of coordinates. On spread sets it is exactly $\C'=P\C R$ with $P,R$ invertible over $\fp$, since the parameter labeling is then forced.
+
+For any additive subspace $\D$ of $\End_{\fp}(V)$ write
+\[
+            \il(\D)=\{B:B\D\subseteq\D\},\qquad
+            \ir(\D)=\{B:\D B\subseteq\D\}.
+\]
+When $I\in\D$, write $\Z(\D)$ for its centralizer and $\Z_0(\D)=\Z(\D)\cap\il(\D)$. For a spread containing $I$, the orders of $\il,\ir,\Z$ are the three nucleus orders up to permutation, and $|\Z_0|$ is the center order. See \cite[Proposition 5]{Sheekey}. For clarity, the trilinear tensor $y^t D_u x$ over $\fp$ allows an endomorphism to be moved between a pair of slots. For $(u,y)$ the condition is $D_{A u}=B D_u$, giving $\il$. For $(u,x)$ it gives $\ir$. For $(x,y)$ the condition is $D_u B=A D_u$, and $I\in\D$ forces $A=B$, giving $\Z$. Moving between all three gives $\Z_0$. These counts are invariant under basis changes and permute under the six permutations of the tensor slots, the Knuth operations.
+
+\begin{prop}\label{pr:nuc}
+For $\C$ the two idealizers are $k$, the centralizer is $H$, and the center is $k$.
+\end{prop}
+\begin{proof}
+Both idealizers lie in $\C$ since $I$ occurs. Multiplication on either side by a nonzero $bX^s\in\C$ raises the degree of a nonconstant element past $s$, with no reduction since $2s<3s$. A constant idealizer element belongs to $K$ and must stabilize $W$ by multiplication, directly or after applying $\tau^s$. Lemma~\ref{le:trace} gives $k$ in both cases.
+
+Since $LX\subseteq\C$ and $X$ is invertible, a map commuting with $\C$ commutes with $X$ and all of $L$. These generate $\Mat_3(H)$ as an $\fp$-algebra, whose commutant on $V$ consists of the scalars $H$. The center assertion follows.
+\end{proof}
+
+\lead{Field actions.} If $\C'=P\C R$ and both spaces contain $I$, the centralizer is transported by
+\[
+            h\longmapsto PhP^{-1}=R^{-1}hR,\qquad h\in\Z(\C).
+\]
+Indeed the two sides act equally on all elements of $\C'$ from opposite sides, and $I\in\C'$ identifies them. In particular the unique subfield $E$ of order $q^2$ in $H$ is intrinsic. For a field of endomorphisms $D$ define
+\[
+              \Core{\C}{D}=\{B\in\C:DB\subseteq\C\}.
+\]
+This is the largest subspace of $\C$ closed under the given left scalar action. It transports by $P\,\Core{\C}{D}\,R=\Core{\C'}{PDP^{-1}}$.
+
+\begin{lemma}\label{le:inside}
+We have
+\[
+             \Core{\C}{E}=\B:=\bigoplus_{i=1}^{s-1}LX^i,
+             \qquad \il(\B)=\ir(\B)=L,\qquad
+             \Core{\C}{K}=K\oplus\B .
+\]
+\end{lemma}
+\begin{proof}
+The two extreme coefficient spaces contain no $E$-line, and $W$ contains no $K$-line. This gives both subspace identities. Multiplying $\B$ on the right by $X^{-1}$ gives all polynomials of degree at most $s-2$. The idealizers of this latter space are both $L$, by the degree argument of Proposition~\ref{pr:nuc}, also for $s=2$ when the entire space is $L$. Returning to $\B$ conjugates the right idealizer by $X$, which normalizes $L$.
+\end{proof}
+
+\section{A degree argument for equivalences}\label{sec:degree}
+For the next lemma the target need only be supported on powers zero through $s$. It need not itself be a trace space. This extra generality is useful for the comparison in Section~\ref{sec:cyclic}.
+
+\begin{lemma}\label{le:degrees}
+Let $\A'$ also have coefficient field $L$, with generator $\tau'$ and central polynomial $F'$ of degree $s$ over $E$. Suppose $P,R$ are invertible prime-field linear maps between the underlying spaces in the appropriate directions, with
+\[
+ P L P^{-1}=L,\qquad R^{-1} L R=L,\qquad
+                  P\C R\subseteq\bigoplus_{j=0}^{s}L (X')^j .
+\]
+Then the maps $Z_i=P X^i R$, $0\le i\le s$, are monomials, either of degrees $i$ throughout or of degrees $s-i$ throughout. In particular each of the extreme coefficient images of $P\C R$ has cardinality $q^3$.
+\end{lemma}
+\begin{proof}
+The spaces on the right and left are viewed with their own copies of $L$. Let $P b P^{-1}=b^\theta$, $R^{-1}bR=b^\psi$ for $b\in L$. Every $Z_i$ is supported between zero and $s$, because each source power occurs with some nonzero coefficient and $P$ transports all left scalars. For $b\in L$,
+\[
+                      Z_i b=b^{\theta\psi^{-1}\tau^i} Z_i .
+\]
+The field automorphisms commute. Comparing coefficients gives a single residue class $t_i$ modulo three for all exponents of $Z_i$, characterized by $(\tau')^{t_i}=\theta\psi^{-1}\tau^i$. Successive residue classes are distinct.
+
+For a polynomial $U$ in the target, write $U^{[j]}$ for the result of applying $(\tau')^j$ to its coefficients. Write $Z_i=f_i(Y')(X')^{t_i}$ with $0\le t_i<3$ and $Y'=(X')^3$. The $f_i(Y')$ lie in the commutative algebra generated by $L$ and $Y'$, which need not be a field. Since $Z_0$ is invertible, $f_0(Y')$ is a unit there. For $i+j\le s$ the identity $Z_i Z_0^{-1} Z_j=Z_{i+j}$ gives
+\begin{equation}\label{eq:degree}
+       Z_i Z_j^{[-t_0]}=Z_0^{[t_i-t_0]} Z_{i+j}^{[-t_0]}.
+\end{equation}
+Indeed one clears the factor $(f_0(Y')^{-1})^{[t_i-t_0]}$ and multiplies on the right by $(X')^{t_0}$. Both products in \eqref{eq:degree} have degree at most $2s<3s$, so this equality already holds before reduction.
+
+Let $d_i$ be the largest exponent of $Z_i$. Taking degrees gives $d_i+d_j=d_0+d_{i+j}$, hence $d_i=d_0+i(d_1-d_0)$. The slope is nonzero by the residue classes. There are $s+1$ terms, all in $[0,s]$, so the sequence is $0,1,\ldots,s$ or its reverse. The least exponents satisfy the same argument. They must have the same order, since a least exponent cannot exceed a largest one. Thus every $Z_i$ is a monomial. The two extreme images are scalar multiples of conjugates of $K$ and $W$ in one of the two orders.
+\end{proof}
+
+\section{Classification of the parameters}\label{sec:classification}
+For an automorphism $\theta$ of $L$, $F^\theta$ means that $\theta$ is applied to the coefficients of $F$. The action by scaling the variable and applying Frobenius has an analogue for ordinary cyclic semifields in \cite[Theorem 5.2]{SZ}. Here an additional condition on $w$ appears when $3\mid s$.
+
+\begin{theorem}\label{th:iso}
+Two spaces $\C=\C_1(\tau,F,z,w)$ and $\C'=\C_1(\tau',F',z',w')$ are isotopic if and only if $\tau'=\tau$ and there are $\theta\in\Gal(L/\fp)$ and $c\in E^\times$ such that
+\begin{equation}\label{eq:iso}
+                z'=z^\theta,\qquad F^\theta(cY)=c^s F'(Y),
+\end{equation}
+with the additional requirement
+\begin{equation}\label{eq:w}
+              \frac{w'}{w^\theta c^{s/3}}\in K^\times
+                     \qquad\text{when }3\mid s .
+\end{equation}
+In particular for $3\nmid s$ the choice of the norm preimage is immaterial.
+\end{theorem}
+\begin{proof}
+The center and the total order determine $q,s$, so take them fixed. Given $\C'=P\C R$, the distinguished subspaces $\B,\B'$ of Lemma~\ref{le:inside} correspond. Their idealizers give the two normalizations of $L$ in Lemma~\ref{le:degrees}, also transporting the unique subfield $K$ inside $L$. Since $I\in\Core{\C}{K}\setminus\B$, the map $PR$ belongs to $(K\oplus\B')\setminus\B'$. Thus the monomials in Lemma~\ref{le:degrees} have increasing degrees. Write
+\[
+          PR=d\in K^\times,\qquad P X P^{-1}=v X',\quad v\in L^\times .
+\]
+This forces $\theta=\psi$ and $\tau=\tau'$. Conjugation by $P$ sends $Y$ to $cY'$ with $c=N(v)$. The minimal polynomial of $Y'$ therefore gives the polynomial identity in \eqref{eq:iso}.
+
+Write $v_{(s)}=\prod_{i=0}^{s-1}v^{\tau^i}$. On the last coefficient we obtain
+\[
+          w^\theta v_{(s)} d^{\tau^s} U_{z^\theta}= w' U_{z'}.
+\]
+By Lemma~\ref{le:trace}, $z^\theta=z'$ and the scalar ratio is in $k^\times$. If $3\mid s$ we have $v_{(s)}=c^{s/3}$, proving \eqref{eq:w}.
+
+Conversely take $\theta,c$ satisfying the conditions. We seek $v\in L^\times$, $d\in K^\times$ with $N(v)=c$ and
+\begin{equation}\label{eq:scale}
+                    w^\theta v_{(s)} d^{\tau^s}= w'.
+\end{equation}
+If $3\mid s$, choose any norm preimage of $c$ and then use \eqref{eq:w} for $d$. Otherwise, on the fiber $N(v)=c$, the map $v\mapsto v_{(s)}$ is a bijection onto the fiber of $c^s$. For $s=3j+1$ it is $c^j v$, and for $s=3j+2$ it is $c^{j+1}/v^{\tau^2}$. By \eqref{eq:norm} and \eqref{eq:iso},
+\[
+                 \frac{N(w')}{N(w)^\theta c^s}\in k^\times.
+\]
+Choose $d$ with $\Nm_{K/k}(d)$ equal to this ratio and then choose $v$ by the bijection. This gives \eqref{eq:scale}.
+
+The assignment $b\mapsto b^\theta$ for $b\in L$, $X\mapsto vX'$ respects the skew relation and descends to an isomorphism $\A\to\A'$ by \eqref{eq:iso}. It is onto since the images generate. Realize it by an additive map $P$ as in Section~\ref{sec:dual} and put $R=P^{-1}d$. The coefficient formulas now give $P\C R=\C'$.
+\end{proof}
+
+\begin{cor}\label{co:knuth}
+Each Knuth orbit consists of six distinct isotopy classes. Among the parameters of \eqref{eq:construction} with $a=1$, the test for the same Knuth orbit is \eqref{eq:iso} and, when applicable, \eqref{eq:w}, with either choice of generator.
+\end{cor}
+\begin{proof}
+The unique pair of slots with count $q^{2s}$ must be preserved by any equivalence to another trace space. Only the identity and the interchange of these two slots remain. The latter transposes the matrices. By \eqref{eq:transpose}, this reverses the generator, so it cannot preserve the same isotopy class. For $3\mid s$ the transposition leaves $w$ unchanged, and otherwise $w$ is immaterial. The stabilizer in the group of slot permutations is trivial. In particular no commutative isotope occurs anywhere in this orbit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+There are $(q-\epsilon) I_s(q^2)$ choices of $(z,F)$. If $3\nmid s$, each orbit of these pairs has at most $2e(q^2-1)$ members by \eqref{eq:iso}. If $3\mid s$, for fixed $(z,F)$ the admissible $w$ fall into
+\[
+      \frac{(q-1)(q^4+q^2+1)}{q^3-1}=q^2-q+1
+\]
+cosets modulo $K^\times$. This uses the norm kernel size and \eqref{eq:norm}. Each orbit of triples $(z,F,wK^\times)$ has at most $6e(q^2-1)$ members by \eqref{eq:iso}--\eqref{eq:w}. Corollary~\ref{co:knuth} now gives the stated bounds.
+\end{proof}
+
+\input{counting.tex}
+
+\section{Autotopisms}\label{sec:aut}
+Fix a code $\C=\C_1(\tau,F,z,w)$ and let $m$ count pairs $(\theta,c)$ satisfying \eqref{eq:iso} and \eqref{eq:w} for its own parameters, always using automorphisms of $L$.
+\begin{prop}\label{pr:aut}
+The order of the autotopism group is
+\[
+   m(q^{2s}-1)
+     \begin{cases}
+       q^3-1,&3\nmid s,\\
+       (q-1)(q^4+q^2+1),&3\mid s .
+     \end{cases}
+\]
+\end{prop}
+\begin{proof}
+Count pairs $(P,R)$ with $P\C R=\C$. Fix $(\theta,c)$. In the proof of Theorem~\ref{th:iso} replace the right side of \eqref{eq:scale} by $u w$ with $u\in k^\times$. If $3\nmid s$, for each $u$ the norm condition on $d$ has $(q^3-1)/(q-1)$ solutions, and each allows exactly one $v$. If $3\mid s$, there are $q^4+q^2+1$ choices for $v$ and a unique $d$ for each $u$. Different choices give different pairs. Each ring isomorphism allows $q^{2s}-1$ choices of $P$ differing by a central scalar, and $R$ is then forced.
+\end{proof}
+
+\begin{cor}\label{co:gtf}
+No member of the Knuth orbit is isotopic to a generalized twisted field.
+\end{cor}
+\begin{proof}
+Since $m\le6e(q^2-1)$, the order in Proposition~\ref{pr:aut} is less than $6e q^5(q^{2s}-1)$ if $3\nmid s$, and less than $6e q^7(q^{2s}-1)$ otherwise. Each is below $2(q^{6s}-1)$, using $3e<q^3$ and $s\ge3$ in the second case.
+
+For a generalized twisted field $xy-\delta x^\alpha y^\beta$ on $\F_{q^{6s}}$, the kernel of $(a,b)\mapsto a^{\alpha-1}b^{\beta-1}$ on pairs of units gives scalar autotopisms. If $\delta\ne0$ the image is proper since $\delta^{-1}$ would give zero divisors. Thus the kernel has size at least $2(q^{6s}-1)$. For $\delta=0$ all pairs act. The autotopism order is unchanged by permuting the tensor slots because this simply conjugates the action on the trilinear tensor.
+\end{proof}
+
+
+\begin{prop}\label{pr:bipro}
+The autotopism group contains no element of order $q^{3s}-1$. No member of the Knuth orbit is isotopic to a biprojective semifield.
+\end{prop}
+\begin{proof}
+A biprojective semifield on the square of a field of order $q^{3s}$ has a cyclic group of this order by \cite[Lemma 6.4]{Koelsch}. The group acts by simultaneous scalar multiplication on both inputs, accompanied by the appropriate powers on the two output coordinates. We show the required element cannot occur in Proposition~\ref{pr:aut}.
+
+Write $M$ for the last factor in that proposition. Divisibility by $q^{3s}-1$ requires
+\[
+                   D=q^{2s}+q^s+1\ \mid\ mM
+\]
+since $\gcd(q^{3s}-1,q^{2s}-1)=q^s-1$. If $s\ge4$ and $3\nmid s$, then $mM<6e q^5<q^8$. For $s\ge6$ divisible by three, $mM<6e q^7<q^{12}$. These are both too small. If $s=3$ then $M\mid q^6-1$, so $\gcd(D,M)$ divides three by reducing modulo $q^3+2$. This would give $D\le3m\le18e(q^2-1)$, contradicted by $73>54$ for $q=2$ and $q^4>18e$ for $q\ge3$.
+
+For $s=2$ cancel $q^2+q+1$ from $D$ and $M$. Since $\gcd(q^2-q+1,q-1)=1$, we require $q^2-q+1\mid m$. At most $3e$ automorphisms of $L$ fix $z$ and for each there are at most two possible $c$ by the constant term of \eqref{eq:iso}. But $q^2-q+1>6e$ for $q\ge3$. This follows first for odd primes and for $q=4$, then by doubling $q$ or more for each increase in $e$.
+
+For $q=s=2$ we have $c=1$ and $\theta$ ranges over $\Gal(L/E)$, so $m=3$. By the proof of Proposition~\ref{pr:aut}, every $d\in K^\times$ occurs with each of these automorphisms. Restriction of the action on $\C$ to $K$ is $b\mapsto b^\theta d$. Thus the group of order $315$ maps onto the nonabelian group $\Gamma\mathrm L(1,8)$ of order $21$ with kernel of order $15$. A cyclic subgroup of order $63$ would map onto this nonabelian group, since the intersection with the kernel would have order at most three. This is impossible.
+\end{proof}
+
+\input{bel-rank.tex}
+\input{bel-upper.tex}
+
+\section{Obstructions from low powers}\label{sec:low}
+The next observation applies to the general quotient in Lemma~\ref{le:model}. The distinction between its coefficient field $J$ and its center $H$ is important.
+
+\begin{lemma}\label{le:low}
+Write $Y=X^r$ in that quotient. Suppose a nonzero element $D$ has the property that for every $b$ in some subfield $M$ of the center, the representative of $bD$ has degree at most $\ell$, where $2\lfloor\ell/r\rfloor<d$. Then $M\subseteq J_0$.
+\end{lemma}
+\begin{proof}
+Choose a $J_0$-basis $(v_i)$ of $J$. The elements $v_i X^j$ for $0\le j<r$ form an $H$-basis, by uniqueness of representatives before degree $rd$. The corresponding coordinates of $bD$ are polynomials in $Y$ over $J_0$ of degrees at most $\lfloor\ell/r\rfloor$. Choose a coordinate that is nonzero for $D$ and denote its polynomial for $bD$ by $f_b$. Then $f_b(Y)=b f_1(Y)$ in $H$. Consequently
+\[
+                f_b(T)f_c(T)=f_1(T)f_{bc}(T)
+\]
+in the polynomial ring, since both sides have degree less than $d$. The additive map $b\mapsto f_b(T)/f_1(T)$ embeds $M$ in $J_0(T)$. Every element of a finite subfield there is constant, as a nonzero rational function of finite multiplicative order is constant. Evaluating at $Y$ gives $b\in J_0$.
+\end{proof}
+
+\subsection{Kölsch's constructions with arbitrary admissible maps}
+We recall just the structural properties of Constructions 3.1 and 3.2 of~\cite{Koelsch}. On $J^2$, for $J=\F_{q^{3s}}$, the spread contains $JI$. Its remaining summands are an additive family parametrized by $b\in J$ of one of the two forms
+\[
+         A_b \sigma,\qquad
+         \eta A_b\sigma+(\operatorname{adj} A_b)^{\sigma^{-1}}\sigma^{-1},
+\]
+where $\sigma$ acts coordinatewise. The $A_b$ are invertible for $b\ne0$. A common companion is forced even if not specified, since a sum of two nonzero semilinear maps with distinct companions cannot be semilinear. This follows by uniqueness of linearized polynomial coefficients over $J$.
+
+\begin{theorem}\label{th:kol}
+For $s\ge2$ no member of the Knuth orbit of $\C$ is isotopic to an output of either of these two recipes.
+\end{theorem}
+\begin{proof}
+Suppose a recipe gives an equivalent tensor. If its input-output slot count is $q$, its centralizer contains $J^\sigma$, so $|\sigma|\ge3s\ge6$. Both idealizers lie in the spread since $I$ occurs. A nonscalar element in either idealizer would produce a nonzero term of companion $\sigma^2$ or $\sigma^{-2}$ upon composition with another nonscalar element. Indeed the contributing coefficient matrices are invertible and the powers $0,\pm1,\pm2$ are distinct. Thus both idealizers are subfields of $J$. Neither can have order $q^{2s}$ since $2s\nmid3s$.
+
+Hence the large slot count must occur in the input-output pair. By \eqref{eq:transpose} it suffices to consider a left-right equivalence to $\C$ itself. The image $S$ of $JI$ would satisfy $S=D\mathcal F$ for a nonzero $D\in S$ and a field $\mathcal F=D^{-1}S$ of order $q^{3s}$. This field is inside $\Mat_3(H)$, where $|H|=q^{2s}$. In particular $\mathcal F$ contains the scalar subfield $\F_{q^s}$ of $H$. To see this, choose a multiplicative generator of $\mathcal F$. Its prime-field minimal polynomial is irreducible of degree $3es$, so each eigenvalue has degree three over $H$. The characteristic polynomial over $H$ is consequently irreducible. Adjoining the generator to $H$ gives a field of order $q^{6s}$, in which the two subfields have the stated intersection.
+
+Now $S$ is closed under multiplication by $\F_{q^s}$. Apply Lemma~\ref{le:low} with $r=3$, $d=s$, $\ell=s$. This forces $\F_{q^s}\subseteq E$ and hence $s=2$. For $s=2$, the equality of sizes and Lemma~\ref{le:inside} give $S=\B=LX$. Right multiplication by $X^{-1}$ now makes the section $L$ and the whole spread
+\[
+                     L\oplus K X^{-1}\oplus W X .
+\]
+The last two spaces have distinct inverse companions on the two-dimensional $L$-space, and the two coefficients range independently.
+
+Any equivalence carrying $JI$ onto $L$ has the form $D\mapsto a P D P^{-1}$ with $a\in L^\times$ and $P$ semilinear between the scalar fields. Indeed its two factors have scalar product and conjugation identifies the fields. Such a map preserves the companion decomposition up to the field identification. A recipe with at most one nonidentity companion cannot give the two displayed companions. With two distinct nonidentity companions, each recipe element having one nonzero such coefficient also has the other nonzero. This contradicts independence.
+\end{proof}
+
+\input{joint-twists.tex}
+
+\section{Extent of the comparisons}\label{sec:scope}
+All exclusions in the following table allow isotopy and all six tensor permutations. The first three order comparisons use \cite[Corollary 5.9 and Table 2]{LMSV} and \cite[Corollary 6.5]{LSS}. The two equal nucleus orders in our construction both coincide with the center order. Its three dimensions over nuclei are $6s,6s,3$.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.46\linewidth}p{.50\linewidth}@{}}
+\toprule
+Comparison family & Distinguishing property or proof\\
+\midrule
+Semifields quadratic over a nucleus & The dimension over some nucleus is two.\\[3pt]
+Hughes--Kleinfeld lifts $H_{n,t}$ of \cite{LMSV} & For $t\ge2$ all three nuclei are larger than the center. For $t=1$ the first row applies.\\[3pt]
+The $D_1$ family of \cite{LSS} & For coefficient extension degree $2u\ge4$ the two equal nucleus orders exceed the center order. Degree two gives dimension two over a nucleus.\\[3pt]
+Biprojective semifields & Proposition~\ref{pr:bipro}.\\[3pt]
+Commutative semifields & The Knuth orbit would have fewer than six isotopy classes, contrary to Corollary~\ref{co:knuth}.\\[3pt]
+Generalized twisted fields & Corollary~\ref{co:gtf}.\\[3pt]
+Kölsch's Constructions 3.1 and 3.2 & Theorem~\ref{th:kol}, including arbitrary admissible maps.\\[3pt]
+Products of the form $f(a)y+g(a)T(y)$ & Theorem~\ref{th:bel}.\\[3pt]
+Cyclic and twisted cyclic semifields & Theorem~\ref{th:cyclic}, including the graph in \eqref{eq:graph}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This covers the rows of \cite[Table 2]{LMSV}. In particular the distinction from a twisted cyclic semifield is valid even when the three nucleus orders alone do not separate the two families. The trace construction at $s=1$ is itself a Kölsch output and is outside the scope of Theorem~\ref{th:kol}.
+
+\input{code-comparisons.tex}
+
+\section{Finite checks}\label{sec:checks}
+\input{checks.tex}
+
+\clearpage
+\begin{thebibliography}{9}
+\small
+\bibitem{Koelsch} L. Kölsch. \emph{A unifying construction of semifields of order $p^{2m}$}. \href{https://arxiv.org/abs/2405.09068}{arXiv:2405.09068}, 2024.
+\bibitem{BEL} M. Lavrauw and J. Sheekey. \emph{The BEL-rank of finite semifields}. \href{https://arxiv.org/abs/1601.03322v1}{arXiv:1601.03322v1}, 2016. \href{https://doi.org/10.1007/s10623-016-0270-z}{Journal version}, 2017.
+\bibitem{LSS} F. J. Lobillo, P. Santonastaso and J. Sheekey. \emph{Quotients of skew polynomial rings\protect\textup{:} New constructions of division algebras and MRD codes}. \href{https://arxiv.org/abs/2502.13531}{arXiv:2502.13531}, 2025. \href{https://doi.org/10.1016/j.jalgebra.2025.11.024}{Journal version}, 2026.
+\bibitem{LMSV} G. Longobardi, G. Marino, P. Santonastaso and A. Vinçotte. \emph{Hughes-Kleinfeld-Type MRD Codes in any Characteristic}. \href{https://arxiv.org/abs/2612.15826v1}{arXiv:2612.15826v1}, 9 December 2026.
+\bibitem{companion} J. Prajapati (project direction) and OpenAI Codex (AI-generated mathematics). \emph{More semifields from admissible maps}. Companion research draft, 15 December 2026.
+\bibitem{Pumplun} S. Pumplün. \emph{A skew polynomial framework for constructing division algebras and linear maximum rank distance codes}. \href{https://arxiv.org/abs/2606.18371}{arXiv:2606.18371}, 2026.
+\bibitem{SZ} P. Santonastaso and Y. Zhou. \emph{On the autotopism groups and the equivalence of finite cyclic semifields}. \href{https://arxiv.org/abs/2607.19172}{arXiv:2607.19172}, 2026.
+\bibitem{Sheekey} J. Sheekey. \emph{New semifields and new MRD codes from skew polynomial rings}. \href{https://arxiv.org/abs/1806.00251}{arXiv:1806.00251}, 2018. \href{https://doi.org/10.1112/jlms.12281}{Journal version}, 2020.
+\end{thebibliography}
+\end{document}

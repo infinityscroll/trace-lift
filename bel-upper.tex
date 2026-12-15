@@ -1,0 +1,180 @@
+\section{Output coordinates attaining the bounds}\label{sec:coordinates}
+We finish Theorem~\ref{th:bel} by constructing contractions in the parameter slot. Use bases over $k$, so we have just one pair of signs. For the plus sign take the given embedding of $E$ into $J$, with the three embeddings of $L$ indexed by $1,\tau,\tau^2$. For the minus sign compose these with $\bar x=x^{q^3}$ on $L$. Write $\mathcal Y_+,\mathcal Y_-$ for the roots of $F$ and of its coefficient conjugate over $k$, respectively.
+
+For ease of reading we specify \eqref{eq:split} directly as two polynomial matrices. The row and column indices $r,c$ start at zero. An entry in position $(r,c)$ can contain $T^j$ precisely for
+\[
+                         0\le i=3j+c-r\le s,
+\]
+and then its coefficient is entry $r$ of $d_i^\pm$. This follows from the shift in Lemma~\ref{le:model}. We must match the two endpoints and meet the basis condition on the contraction vector.
+
+\lead{Checking the basis condition.} Denote the common constant triple by $\alpha$. Evaluating all $k$-linear functionals on the contraction vector must give a bijection onto $J$. Indeed in dual coordinates these evaluations are the $k$-linear combinations of the proposed output basis. By the trace pairing on $K$ the two endpoint evaluations are
+\[
+                a\longmapsto\sum_{r=0}^2 \alpha_r a^{\tau^r},
+       \qquad b\longmapsto\sum_{r=0}^2 v_r b^{\tau^r}
+                           \qquad(a,b\in K).
+\]
+For each interior power $i$ use the trace pairing on $L$. Its evaluation is
+\begin{equation}\label{eq:eval}
+       x_i\longmapsto\sum_{r=0}^2
+        \left(d_{ir}^+ x_i^{\tau^r}+d_{ir}^- \bar x_i^{\tau^r}\right)
+                            \qquad(x_i\in L).
+\end{equation}
+The sum of all these maps must be injective on $K\oplus K\oplus L^{s-1}$, a space of dimension $6s$ over $k$.
+
+We use a simple way to extend a partial choice. Suppose the evaluations already chosen give a bijection onto a subspace $U\subset J$. For the next group of coordinates $x$ in a $k$-space $V$, suppose their contribution has form $\lambda f(x)+g(x)$ with $f$ injective and $\lambda\in J$ free. Then for each $x\ne0$ only $|U|$ choices of $\lambda$ place the contribution in $U$. Since $|U|\,|V|\le |J|$, some $\lambda$ works for every $x\ne0$. This argument allows $\lambda$ also to affect coordinates that we have yet to choose.
+
+\subsection{The first two residue classes modulo three}
+For both $s=3t$ and $s=3t+1$, choose $d_s^+=(1,0,0)^t$, where the superscript on a vector means transpose. Then
+\[
+  v=w^{-1}\big((1,0,0)^t+h{\bf 1}\big),\qquad
+  h=\frac{z}{1-3z},\qquad d_s^-=(c_0,c_1,c_2)^t
+\]
+with $c_0c_1c_2\ne0$. The second endpoint evaluation has image $w^{-1}U_{z^q}$. Indeed
+\[
+ \{b+h\Tr_{K/k}(b):b\in K\}=U_{z^q}.
+\]
+The map on the left is the inverse of $x\mapsto x-z\Tr_{L/E}(x)$ applied to $K$. That latter map sends $b-z^q\Tr_{K/k}(b)$ to $b+(3zz^q-1)\Tr_{K/k}(b)$, an element of $K$, and is invertible.
+
+\begin{proof}[Upper bound for $s=3t+1$]
+Choose a monic polynomial $P$ using $t$ roots from $\mathcal Y_+$, and monic $P_0,P_1,P_2$ each using $t$ roots from $\mathcal Y_-$, all distinct within that sign. We always take one linear factor for each indicated root. Use
+\[
+ M_+=\begin{pmatrix}
+ 0&P&0\\
+ 0&A P/P(0)&0\\
+ 0&0&0
+ \end{pmatrix},\qquad
+ M_-=\begin{pmatrix}
+ TU& c_0 P_0+D & c_1 D/\lambda\\
+ TV& \lambda P_1 & c_1 P_1\\
+ c_2 T P_2 &0&0
+ \end{pmatrix},
+ \qquad\lambda=\frac{A}{P_1(0)} .
+\]
+Here $U,V,D$ are arbitrary polynomials of degree below $t$, and $A\in J^\times$. The constant triple is $(0,A,0)^t$. Choose $A$ so that $AK$ and $w^{-1}U_{z^q}$ sum directly by the basis argument above.
+
+The plus rank sum is $s-t$. The minus determinant is $c_0c_1c_2 T P_0P_1P_2$, with $3t=s-1$ simple roots in $\mathcal Y_-$. At each of these roots the rank is two, since lower rank would force a multiple root. The remaining rank is three. Thus the combined sum is $8t+4$.
+
+For $0\le j<t$, the coefficient of $T^j$ in $D$ is free on coordinate $3j+1$ in \eqref{eq:eval}, multiplying $\bar x_{3j+1}$. It also affects $3j+2$. Choose all these coefficients first. Then $V$ gives a free coefficient at each $3j+2$, and $U$ at each $3j+3$. Each free coefficient multiplies a field automorphism of its input. This completes the basis.
+\end{proof}
+
+\begin{proof}[Upper bound for $s=3t$]
+Now $L\subseteq H$. For a root $y\in\mathcal Y_+$ take
+\[
+        P(T)=\prod_{j=0}^{t-1}(T-y^{q^{6j}}),\qquad
+        A=P(0),\qquad M_+=\operatorname{diag}(P,0,0).
+\]
+The constant triple is $(A,0,0)^t$. We have $A\in L^\times$ and $N(A)=F(0)$ by transitivity of the norm, including the signs. Thus $zN(wA)\in k^\times$. It follows that $AK$ and $w^{-1}U_{z^q}$ sum directly. Otherwise a nonzero $u\in U_{z^q}$ would have $zN(u)\in k$, contradicting Lemma~\ref{le:trace}.
+
+Choose monic $P_0,P_1,P_2$ on disjoint subsets of $\mathcal Y_-$ of sizes $t,t-1,t$, respectively. Set
+\[
+     D=-c_2 P_2(0),\qquad G=c_1D,\qquad
+     M_-=\begin{pmatrix}
+       c_0P_0+\lambda U & U & V\\
+       \lambda c_1 T P_1 & c_1 T P_1 & P_1\\
+       \lambda T G & T G & c_2P_2+D
+     \end{pmatrix}.
+\]
+Here $U,V$ have degree below $t$, $\lambda\in J^\times$ and
+\[
+                    U(0)=\frac{A-c_0P_0(0)}{\lambda}.
+\]
+The endpoints are as required. Subtracting $\lambda$ times column one from column zero gives determinant $c_0c_1c_2 T P_0P_1P_2$. Thus the two rank sums are $s-t$ and $2s+1$, adding to $8t+1$.
+
+The first interior coordinate contributes
+\[
+     \frac{A-c_0P_0(0)}{\lambda}\bar x_1
+          +P_1(0)\bar x_1^\tau+\lambda G\bar x_1^{\tau^2}.
+\]
+Choose $\lambda\notin L$ making this map injective with image disjoint from the endpoint span away from zero. For fixed $x_1\ne0$ and a fixed value in the previous span, the equation in $\lambda$ is quadratic after clearing denominators, with nonzero leading term. Fewer than $|J|$ choices are excluded since $2|L|(|L|-1)+|L|<|L|^s$.
+
+For $1\le j<t$ the coefficient of $T^j$ in $U$ acts on the pair $(x_{3j},x_{3j+1})$ by multiplying
+\[
+                      \lambda\bar x_{3j}+\bar x_{3j+1}.
+\]
+This map is injective since $\lambda\notin L$. Choose these coefficients successively. The remaining coordinates $3j+2$ for $0\le j<t$ each have a free coefficient in $V$. The basis condition follows.
+\end{proof}
+
+\subsection{The remaining residue}
+\begin{proof}[Upper bound for $s=3t+2$]
+Choose $v=(z,z^q,0)^t$. The two top triples are
+\[
+         d_s^+=(0,c_1,c_2)^t,\qquad d_s^-=(c'_0,0,c'_2)^t,
+\]
+with all four indicated coefficients nonzero. We take $\alpha=(0,A,B)^t$ for $A,B\in J^\times$.
+
+Use disjoint sets of $t$ and $t+1$ roots from $\mathcal Y_+$ for monic polynomials $P,Q$, respectively. Use the same sizes in $\mathcal Y_-$ for $P',Q'$. For the plus sign put
+\[
+  a=\frac{A}{P(0)},\qquad b=-\frac{AB}{c_2 P(0)Q(0)},\qquad
+  \lambda=c_1/b,\qquad U=bP,\qquad V=aP .
+\]
+Take $Z$ of degree $t$ with leading coefficient $c_2$ and set
+\[
+                     W=\frac ba (TZ-c_2 Q) .
+\]
+Then $\deg W\le t$ and $W(0)=B$. Use the same definitions with primes for the other sign, keeping $A,B$ and replacing $c_1,c_2$ by $c'_0,c'_2$. Take
+\[
+ M_+=
+ \begin{pmatrix}
+ 0&0&0\\
+ \lambda T U & V & U\\
+ \lambda T W & T Z & W
+ \end{pmatrix},\qquad
+ M_-=
+ \begin{pmatrix}
+ 0&\lambda' V' & \lambda' U'\\
+ 0&V' & U'\\
+ 0&T Z'&W'
+ \end{pmatrix}.
+\]
+These matrices have the stated endpoint triples. At each root their ranks equal those of the lower right two-by-two blocks, by the indicated dependencies of columns or rows. For $M_+$ that block has determinant $VW-TUZ=-bc_2PQ$, and similarly for $M_-$. Each sign has $2t+1$ simple roots of its block determinant among the $s$ evaluation points. Hence its rank sum is $2s-(2t+1)=4t+3$.
+
+\lead{The first twelve dimensions.}
+For the endpoint coordinates $r,u\in K$ and first interior coordinate $x\in L$, the sum of the evaluations is
+\begin{equation}\label{eq:first12}
+    A r^\tau+B r^{\tau^2}+zu+z^q u^\tau
+      +f(x)AB+\frac{g(x)}{A}+\frac{h(x)}{B},
+\end{equation}
+where the three maps on $L$ are independent of $A,B$. Indeed the four coefficients at power one are
+\[
+ bP(0),\quad \lambda B,\quad \lambda' A,\quad b'P'(0)
+\]
+multiplying $x^\tau,x^{\tau^2},\bar x,\bar x^\tau$, respectively. In particular $h(x)\ne0$ for $x\ne0$.
+
+For any fixed $A\ne0$ and $x\ne0$, vanishing in \eqref{eq:first12} excludes at most two $B$ by clearing the denominator. For $x=0$ and $r\ne0$ it excludes at most one. If only $u$ is nonzero it is impossible, since $z/z^q\notin K$ by $z+z^q=1$ and $z\notin k$. Counting up to nonzero $k$-scalars on $(r,u,x)$, the number of excluded pairs is at most
+\[
+             (|J|-1)\frac{2q^{12}-q^6-q^3}{q-1}.
+\]
+For $t=0$ this is strictly below $(|J|-1)^2$ when $q\ge3$.
+
+If $t\ge1$, we also require $1,b/a,c_1/a$ independent over $L$. The last two values are fixed nonzero multiples of $B,1/A$, respectively. Each nonzero linear relation over $L$, up to proportionality, excludes at most $|J|-1$ pairs. Thus the additional cost is at most $(q^{12}+q^6+1)(|J|-1)$. Together the exclusions are below $(|J|-1)^2$ since $|J|\ge q^{30}$.
+
+\lead{Completing the basis.}
+For $t\ge1$ fix $Z'$ arbitrarily with the prescribed leading coefficient. For $0\le j<t$, the coefficient of $T^j$ in $Z$ acts by multiplying
+\[
+        x_{3j+2}^{\tau^2}
+        +\frac ba x_{3j+3}^{\tau^2}
+        +\frac{c_1}{a} x_{3j+4}^{\tau^2}.
+\]
+This follows from the entries $TZ,W,\lambda T W$ of $M_+$. The map on each triple of inputs is injective by the independence just imposed. Choose each free coefficient by the basis argument. These triples cover all remaining coordinates.
+
+\lead{The binary case $s=2$.}
+For $q=2$ and $s=2$ use the two representatives of Section~\ref{sec:checks}. They suffice by Proposition~\ref{pr:exact}, since transpose leaves the parameter-slot count unchanged. For representative $j=1,2$, take
+\[
+      P=P'=1,\quad Q=T-y^j,\quad Q'=T-y^{8j},
+                   \qquad A=1,\quad B=\gamma^{4j}.
+\]
+Here is a finite certificate for \eqref{eq:first12}. Use the powers starting at zero of $\gamma^{585}$ as a basis of $K$ and of $\gamma^{65}$ as a basis of $L$. Encode field coordinates as binary integers with constant coefficient in the low bit. In the order $K,L,K$ of the three parameter coefficients, the contraction vectors in the stated bases are
+\begin{center}\small
+\begin{tabular}{@{}rl@{}}
+\toprule
+$j$ & Twelve field coordinates\\
+\midrule
+$1$ & $17,608,3243,2447,3475,3183,3301,3307,108,1,1740,678$\\
+$2$ & $257,3946,4010,839,2373,2139,2647,3437,2517,1,1740,678$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row has binary rank twelve. To verify a row, contract each block against the trace functionals of its basis elements and compare with \eqref{eq:first12}. Alternatively, contracting the twelve matrices of the multiplication directly with the displayed coordinates gives rank six over $J$. The file \texttt{binary\_bel.py} checks both calculations. This proves the final case of Theorem~\ref{th:bel}.
+\end{proof}
+
+\noindent The ratio of the largest to the smallest BEL-rank within these Knuth orbits is consequently unbounded, even for fixed $q$. In fact the largest rank divided by the dimension $6s$ over the center tends to $4/9$.

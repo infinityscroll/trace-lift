@@ -1,0 +1,77 @@
+\section{An unbounded change of BEL-rank}\label{sec:bel}
+Write $J=\F_{q^{6s}}$ in this section. We use BEL-rank as in Lavrauw and Sheekey~\cite[Theorems 3 and 11]{BEL}. A multiplication of BEL-rank at most $r$ is isotopic to
+\[
+              S(x,y)=\sum_{i=1}^r g_i(f_i(x)y),\qquad x,y\in J,
+\]
+with $k$-linear maps $f_i,g_i$. For the field trace pairing on $J/k$ this gives
+\[
+    \Tr_{J/k}(z S(x,y))=
+       \Tr_{J/k}\left(y\sum_{i=1}^r f_i(x)g_i^\dagger(z)\right),
+\]
+where $\dagger$ denotes adjunction. Thus exchanging two slots turns this into an expression by $r$ field products of linear maps applied to separate inputs. The converse follows by the same identity. Such a product count is symmetric in its two inputs. In particular the six BEL-ranks are the three least product counts, one for each choice of output slot, each counted twice.
+
+\begin{theorem}\label{th:bel}
+The six isotopy classes in Corollary~\ref{co:knuth} have BEL-ranks
+\[
+                   3,\ 3,\ 3,\ 3,\ b,\ b,
+       \qquad b=
+       \begin{cases}
+           8t+1,&s=3t,\\
+           8t+4,&s=3t+1,\\
+           8t+6,&s=3t+2.
+       \end{cases}
+\]
+The lower bounds still hold if arbitrary additive changes of basis and prime-field linear factors are allowed. In particular no member has a product of the form $f(a)y+g(a)T(y)$ after isotopy, for any additive maps $f,g,T$ on $J$.
+\end{theorem}
+\begin{proof}[Proof of the lower bounds and the two counts of three]
+Use the tensor
+\[
+             (D,x,y)\longmapsto\Tr_{H/k}(y^tD x),\qquad
+                        D\in\C,\quad x,y\in H^3 .
+\]
+For a chosen output slot, a change of output coordinates identifies its dual with $J$. If $v_i$ is a basis of the slot, and the dual basis maps to $b_i\in J$, the product is represented by the matrix obtained by contracting the tensor against
+\[
+                               \sum_i b_i v_i .
+\]
+Its rank over $J$ is the least number of field products in these output coordinates. Indeed each product gives a rank-one matrix, and a rank decomposition gives the linear factors. Invertible changes of the input bases leave the rank unchanged. We use prime-field bases and the further trace to $\fp$ for lower bounds, so $(b_i)$ can be any $\fp$-basis of $J$. In particular the contraction vector cannot lie in the scalar extension of any proper prime-field subspace. For upper bounds it suffices to find one choice using bases over $k$.
+
+\lead{Two counts equal three.}
+The $H$-span of $\C$ is $\Mat_3(H)$. Indeed the $E$-span gives all coefficients through degree $s$ by Lemma~\ref{le:trace}. The powers $I,X,X^2$ with coefficients in an $E$-basis of $L$ give an $H$-basis of the matrix algebra. Extend the prime-field tensor to $J$. Splitting $H$ by its embeddings $\lambda:H\to J$ gives the sum of the forms
+\[
+              y_\lambda^t D_\lambda x_\lambda
+\]
+on the corresponding copies of $J^3$. This decomposition follows from $H\otimes_{\fp}J=\prod_\lambda J$ and the trace as the sum of embeddings. Each projection $D\mapsto D_\lambda$ is onto $\Mat_3(J)$ after extension, by the span calculation. For a nonzero contraction in the $x$ slot choose $x_\lambda\ne0$ and restrict $y$ to this component. The resulting matrix has rank three, since $D_\lambda x_\lambda$ ranges over $J^3$. The same proof works for $y$. Conversely, identifying $H^3$ with $J$, each $H$-linear $D$ has form
+\[
+     x\longmapsto a_0(D)x+a_1(D)x^{|H|}+a_2(D)x^{|H|^2}
+\]
+with $k$-linear coefficient maps. Transposition gives the same description. These two least counts are therefore three.
+
+\lead{The parameter slot.}
+A contraction in $D$ has rank equal to the sum of the ranks of the matrices $D_\lambda$, since the two other slots split into independent components. We describe these matrices explicitly. Fix an embedding of $k$ into $J$. Above it are two embeddings of $E$, called $+$ and $-$. Above each of these lie $s$ embeddings of $H$, obtained by sending $Y$ to the roots of the corresponding image of $F$. For each sign the matrices are, up to simultaneous changes of basis, evaluations at those roots of
+\begin{equation}\label{eq:split}
+        M_\pm(T)=\sum_{i=0}^s \operatorname{diag}(d_i^\pm)\,R(T)^i,
+                        \qquad d_i^\pm\in J^3 .
+\end{equation}
+This is Lemma~\ref{le:model} after extension of scalars. The three coordinates of each coefficient record the three embeddings of $L$ over the indicated copy of $E$, in cyclic order under $\tau$. Match the two triples by requiring the same restrictions to $K$.
+
+For $1\le i<s$ both triples are arbitrary and independent, since $L\otimes_k J$ splits into six copies of $J$. At zero we have $d_0^+=d_0^-$. For the coefficient of $X^s$, remove the nonzero diagonal factors from $w$. The two triples become
+\[
+          (I-z{\bf 1}{\bf 1}^t)v,\qquad
+          (I-z^q{\bf 1}{\bf 1}^t)v,\qquad {\bf 1}=(1,1,1)^t,
+\]
+where $v$ is the triple of the parameter from $K$, and $z$ denotes its image for the first sign. Both matrices are invertible. Their transition matrix is
+\[
+               I+\frac{z-z^q}{1-3z}{\bf 1}{\bf 1}^t.
+\]
+Its diagonal entries are $-z/(1-3z)$, and all entries are nonzero. The inverse has the same property by exchanging the signs. Thus, for a nonzero top parameter, the sizes $r_+,r_-$ of the two top supports satisfy $r_++r_-\ge4$. In fact we can choose an embedding of $k$ for which $\mathbf{1}^t v\ne0$. Otherwise the contraction vector would lie in the scalar extension of the kernel of the trace of the top parameter, a proper prime-field subspace. At this embedding the zero positions of the two triples are disjoint.
+
+For one sign with support size $r$, select the $r$ rows in the top support and the columns obtained by shifting these indices by $s$ modulo three. The determinant of this submatrix of \eqref{eq:split} is nonzero. Its highest term comes uniquely from choosing $i=s$ in every row. In any product from the determinant expansion the exponent of $T$ is
+\[
+       \frac{\sum i+\sum \text{row indices}-\sum \text{column indices}}{3},
+\]
+using indices from zero. The difference between highest and lowest exponents is therefore at most $\lfloor rs/3\rfloor$. The sum of vanishing orders at the $s$ distinct nonzero roots is at most this number. At each root the vanishing order is at least $r$ minus the rank of the whole matrix there, by constant row operations. The sum of ranks for this sign is at least $rs-\lfloor rs/3\rfloor$. If the constant triple has support three, the constant determinant on each side is nonzero. The same argument with the whole determinant gives rank sum at least $2s$ for each sign. Otherwise a sign of top support three gives at least $2s+1$, because the polynomial determinant has degree $s$ and already vanishes at zero. Thus the case of supports one and three gives at least
+\[
+                   s-\lfloor s/3\rfloor+2s+1 .
+\]
+For two supports of size two we obtain at least $2(2s-\lfloor2s/3\rfloor)$. If $3\mid s$, we gain at least one more in this case. Indeed the selected rows and columns then coincide for each sign. The two supports are different since their zero positions are disjoint. A constant triple with at most two nonzero entries cannot give a nonzero constant minor for both. Thus one selected determinant already vanishes at zero. Supports summing to five or six give at least $2s+(2s-\lfloor2s/3\rfloor)$, which is sufficient. These inequalities prove all three lower bounds.
+\end{proof}
