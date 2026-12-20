@@ -1,6 +1,6 @@
 # Semifields from a trace restriction on skew polynomials
 
-Research draft dated 15 December 2026 UTC. Jitendra Prajapati directed the project. OpenAI Codex generated the mathematics, manuscript and computational checks. No external referee review is asserted.
+Research draft dated 15 December 2026 UTC. No external referee review is asserted.
 
 Read [the paper](trace-lift.pdf) or build [the source](trace-lift.tex). All TeX inputs and finite checks are included. No earlier draft or data download is needed.
 
